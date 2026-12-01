@@ -227,6 +227,14 @@ header{
             resize: none;
             height: 120px;
         }
+
+        .outercard{
+            margin: 0;
+        }
+
+        .innercard{
+            padding: 16px;
+        }
     }
 }
 

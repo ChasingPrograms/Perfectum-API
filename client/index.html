@@ -45,13 +45,23 @@
             <button id="closeNewGoalModal" class="closeButton" aria-label="Close">✕</button>
         </div>
         <form id="newGoalForm"> 
-                <label for="goalTitle"> <b>Title</b> <i> (required) </i></label>
-                <input type="text" id="goalTitle" name="goalTitle" required maxlength="100" placeholder="Create a title for your goal!">
-                <p id="titleCounter" class="counter">(0/100)</p>
-                <label for="goalDescription"> <b>Description</b> <i>(optional)</i></label>
-                <textarea id="goalDescription" name="goalDescription" maxlength="500" placeholder="Describe your goal!"></textarea>
-                <p id="descCounter" class="counter">(0/500)</p>
-            </form>
+            <label for="goalTitle"> <b>Title</b> <i> (required) </i></label>
+            <input type="text" id="goalTitle" name="goalTitle" required maxlength="100" placeholder="Create a title for your goal!">
+            <p id="titleCounter" class="counter">(0/100)</p>
+            <label for="goalDescription"> <b>Description</b> <i>(optional)</i></label>
+            <textarea id="goalDescription" name="goalDescription" maxlength="500" placeholder="Describe your goal!"></textarea>
+            <p id="descCounter" class="counter">(0/500)</p>
+
+            <!-- SubGoals Container-->
+            <section class="outercard">
+                <h2 class ="tabHeader"> Subgoals </h2>
+                <div class="innercard">
+                    <p id = "emptySub" class ="emptyStatep"> No Subgoals Added </p>
+                    <ul id ="subList" class = "subGoalList"></ul>
+                    <button type = "button" class = "pillButton addNewSubButton" id = "addNewSub"> Add New Subgoal </button>
+                </div>
+            </section>
+        </form>
     </dialog>
     
 </body>

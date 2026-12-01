@@ -106,3 +106,29 @@ descField.addEventListener("input",() =>{
      descCount.textContent = `(${descField.value.length}/500)`;
      descCount.classList.toggle("textLimit", descField.value.length === 500);
 })
+
+//Adding New Subgoals
+const newSubButton = document.getElementById("addNewSub");
+const subList = document.getElementById("subList");
+const emptySubState = document.getElementById("emptySub");
+
+newSubButton.addEventListener("click",() => {
+    //Adding New Rows
+    const liElement =  document.createElement("li");
+    liElement.classList.add("subRow");
+    const subInput =  document.createElement("input");
+    subInput.setAttribute('type','text');
+    subInput.setAttribute('maxlength','100');
+    liElement.append(subInput);
+    subList.append(liElement);
+    subInput.focus();
+    emptySubState.hidden = true;
+
+    //Removing Empty Rows
+    subInput.addEventListener("blur", () =>{
+        if(subInput.value.trim() === ""){
+            liElement.remove();
+            emptySubState.hidden = subList.children.length >= 1;
+        }
+    })
+})
