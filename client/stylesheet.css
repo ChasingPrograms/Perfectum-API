@@ -235,6 +235,12 @@ header{
         .innercard{
             padding: 16px;
         }
+        
+        .subRow input{
+            background-color: #C2C2C2;
+            color: #313131;
+            border: none;
+        }
     }
 }
 
@@ -247,4 +253,29 @@ header{
     border: none;
     font-size: large;
     font-family: 'Lato', sans-serif;
+}
+
+.subGoalList{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 110px;
+    overflow: auto;
+    scrollbar-color: #f88a3c #e7e3e3;
+    scrollbar-width: thin;
+}
+.subRow{
+    display: flex;
+    align-items: center;
+    background-color: #C2C2C2;
+    border-left: 12px solid #AD4800;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    padding: 4px;
+    margin-bottom: 5px;
+    gap: 10px;
+
+    input{
+        flex-grow: 1;
+    }
 }

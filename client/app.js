@@ -113,6 +113,11 @@ const subList = document.getElementById("subList");
 const emptySubState = document.getElementById("emptySub");
 
 newSubButton.addEventListener("click",() => {
+    //Check if the goal doesn't hit the 20 sub-goal limit
+    if(subList.children.length >= 20){
+        return;
+    }
+
     //Adding New Rows
     const liElement =  document.createElement("li");
     liElement.classList.add("subRow");

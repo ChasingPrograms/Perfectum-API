@@ -26,11 +26,11 @@ Tick an item when it works in the browser against the real database and is commi
 
 - [x] **35** Style the pop-up from the design: glass panel, `::backdrop` blur
 - [x] **36** Form fields: title and description, with character counters that turn red at the limit
-- [ ] **37** Sub-goals card: add sub-goals inline (empty title on blur removes the row; trim before checking), with its own scroll bar
+- [x] **37** Sub-goals card: add sub-goals inline (empty title on blur removes the row; trim before checking), with its own scroll bar; Add stops at 20 sub-goals
 - [ ] **38** Save: `POST /goals` with `subGoals`, close the pop-up, reload the Active list
 - [ ] **39** Show the API's error message in the pop-up when saving fails (for example, a missing title)
 
-Decided: the description limit stays 500, matching the API.
+Decided: the description limit stays 500, matching the API. No ✓ button on sub-goal rows: the text stays when the field loses focus.
 
 ## Next: goal pop-up
 
