@@ -30,7 +30,7 @@ Tick an item when it works in the browser against the real database and is commi
 - [ ] **38** Save: `POST /goals` with `subGoals`, close the pop-up, reload the Active list
 - [ ] **39** Show the API's error message in the pop-up when saving fails (for example, a missing title)
 
-Decided: the description limit stays 500, matching the API. No ✓ button on sub-goal rows: the text stays when the field loses focus.
+Decided: the description limit stays 500, matching the API. No ✓ button on sub-goal rows: the text stays when the field loses focus. A ✕ button on each row removes it.
 
 ## Next: goal pop-up
 

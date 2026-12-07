@@ -278,4 +278,13 @@ header{
     input{
         flex-grow: 1;
     }
+
+    .removeSubButton{
+        flex-shrink: 0;
+        background: none;
+        border: none;
+        color: #AD4800;
+        font-size: large;
+        cursor: pointer;
+    }
 }

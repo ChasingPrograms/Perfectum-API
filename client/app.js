@@ -124,7 +124,18 @@ newSubButton.addEventListener("click",() => {
     const subInput =  document.createElement("input");
     subInput.setAttribute('type','text');
     subInput.setAttribute('maxlength','100');
-    liElement.append(subInput);
+    //Remove Button
+    const removeSubButton = document.createElement("button");
+    removeSubButton.setAttribute('type','button');
+    removeSubButton.classList.add("removeSubButton");
+    removeSubButton.setAttribute('aria-label','Remove Subgoal');
+    removeSubButton.textContent = "✕";
+    removeSubButton.addEventListener("click", () => {
+        liElement.remove();
+        emptySubState.hidden = subList.children.length >= 1;
+    })
+
+    liElement.append(subInput, removeSubButton);
     subList.append(liElement);
     subInput.focus();
     emptySubState.hidden = true;
