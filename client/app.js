@@ -1,45 +1,50 @@
+/* ==========================================
+   GOAL LISTS (main page)
+   ========================================== */
+
+// Fetches the Active (archived = false) or Inactive (archived = true) goals
+// and builds one row per goal.
 async function loadGoals(archived){
     const response = await fetch(`/goals?archived=${archived}`);
     const goals = await response.json();
     const list = archived ? document.getElementById("inactiveList") : document.getElementById("activeList");
-       list.replaceChildren();
+    list.replaceChildren();
+
     for(const goal of goals){
-        //GoalList
-        const liElement =  document.createElement("li");
+        // Row
+        const liElement = document.createElement("li");
         liElement.classList.add("goalRow");
-        
-        //GoalInfo Div
-        const goalInfo =  document.createElement("div");
+
+        // Goal info: title and "N Subgoals"
+        const goalInfo = document.createElement("div");
         goalInfo.classList.add("goalInfo");
-        const title =  document.createElement("h3"); //Title Element
+        const title = document.createElement("h3");
         title.textContent = goal.title;
-        const subCount = document.createElement("p"); //SubCount Element
+        const subCount = document.createElement("p");
         subCount.classList.add("subCount");
-        subCount.textContent =  `${goal.subGoals.length} Subgoals`;
-        goalInfo.append(title,subCount);
+        subCount.textContent = `${goal.subGoals.length} Subgoals`;
+        goalInfo.append(title, subCount);
         liElement.append(goalInfo);
 
-        //Progress Bar
-        const track = document.createElement("div"); //Track Element
+        // Progress bar: track, fill and "x out of n" text
+        const track = document.createElement("div");
         track.classList.add("progressTrack");
-        const fill = document.createElement("div"); //Fill Element
+        const fill = document.createElement("div");
         fill.classList.add("progressFill");
-        //Percentage
         const percentage = (goal.progress.completed / goal.progress.total) * 100;
         fill.style.width = `${percentage}%`;
 
-        if(goal.progress.completed === 0){ //Not Started Value
+        // Red cap when no sub-goals are done
+        if(goal.progress.completed === 0){
             fill.classList.add("notStarted");
         }
 
-        //Text Element
         const progressText = document.createElement("span");
-        progressText.classList.add("progressText"); 
-        progressText.textContent =  `${goal.progress.completed} out of ${goal.progress.total} subgoals completed`;
-        track.append(fill,progressText);
-       
+        progressText.classList.add("progressText");
+        progressText.textContent = `${goal.progress.completed} out of ${goal.progress.total} subgoals completed`;
+        track.append(fill, progressText);
 
-        //Completed Goal
+        // Completed goal: "Completed: <date>" and a full bar
         if(goal.completedAt){
             const comDate = document.createElement("div");
             comDate.classList.add("completedDate");
@@ -52,99 +57,147 @@ async function loadGoals(archived){
             comDate.append("Completed: ", comTime);
             liElement.append(comDate);
 
-            //Complete Class
             fill.classList.add("complete");
         }
 
-        liElement.append(track); // Appending Track
+        // The track goes after the date, so the date sits before the bar
+        liElement.append(track);
 
-         //Goal Button
+        // >>> button
         const goalButton = document.createElement("button");
         goalButton.classList.add("pillButton");
-        goalButton.setAttribute('aria-label','Open Goal');
+        goalButton.setAttribute("aria-label", "Open Goal");
         goalButton.textContent = ">>>";
-        
         liElement.append(goalButton);
+
         list.append(liElement);
     }
-    
-    // Message if Goals / Archived Goals are empty:
-    const emptyState =  archived ? document.getElementById("emptyInactive") : document.getElementById("emptyActive");
-    emptyState.hidden = goals.length >=1; 
 
+    // Empty-state message when the list has no goals
+    const emptyState = archived ? document.getElementById("emptyInactive") : document.getElementById("emptyActive");
+    emptyState.hidden = goals.length >= 1;
 }
+
 loadGoals(false);
 loadGoals(true);
 
 
-//Add New Goal Popup
-const openNewGoalButton = document.getElementById("addNewGoal")
-const closeNewGoalButton = document.getElementById("closeNewGoalModal")
-const newGoalModal = document.getElementById("openNewGoalModal")
+/* ==========================================
+   NEW-GOAL POP-UP: OPEN AND CLOSE
+   ========================================== */
 
-openNewGoalButton.addEventListener("click",() => {
+const openNewGoalButton = document.getElementById("addNewGoal");
+const closeNewGoalButton = document.getElementById("closeNewGoalModal");
+const newGoalModal = document.getElementById("openNewGoalModal");
+
+openNewGoalButton.addEventListener("click", () => {
     newGoalModal.showModal();
-})
+});
 
-closeNewGoalButton.addEventListener("click",() => {
+closeNewGoalButton.addEventListener("click", () => {
     newGoalModal.close();
-})
+});
 
-//Text Counter (New Goal Popup)
-//Title
+
+/* ==========================================
+   NEW-GOAL POP-UP: CHARACTER COUNTERS
+   ========================================== */
+
+// Title (max 100)
 const titleField = document.getElementById("goalTitle");
 const titleCount = document.getElementById("titleCounter");
-titleField.addEventListener("input",() =>{
-     titleCount.textContent = `(${titleField.value.length}/100)`;
-     titleCount.classList.toggle("textLimit", titleField.value.length === 100);
-})
 
-//Description
+titleField.addEventListener("input", () => {
+    titleCount.textContent = `(${titleField.value.length}/100)`;
+    titleCount.classList.toggle("textLimit", titleField.value.length === 100);
+});
+
+// Description (max 500)
 const descField = document.getElementById("goalDescription");
 const descCount = document.getElementById("descCounter");
-descField.addEventListener("input",() =>{
-     descCount.textContent = `(${descField.value.length}/500)`;
-     descCount.classList.toggle("textLimit", descField.value.length === 500);
-})
 
-//Adding New Subgoals
+descField.addEventListener("input", () => {
+    descCount.textContent = `(${descField.value.length}/500)`;
+    descCount.classList.toggle("textLimit", descField.value.length === 500);
+});
+
+
+/* ==========================================
+   NEW-GOAL POP-UP: SUB-GOAL ROWS
+   ========================================== */
+
 const newSubButton = document.getElementById("addNewSub");
 const subList = document.getElementById("subList");
 const emptySubState = document.getElementById("emptySub");
 
-newSubButton.addEventListener("click",() => {
-    //Check if the goal doesn't hit the 20 sub-goal limit
+newSubButton.addEventListener("click", () => {
+    // Stop at the API's limit of 20 sub-goals
     if(subList.children.length >= 20){
         return;
     }
 
-    //Adding New Rows
-    const liElement =  document.createElement("li");
+    // Row with a title field
+    const liElement = document.createElement("li");
     liElement.classList.add("subRow");
-    const subInput =  document.createElement("input");
-    subInput.setAttribute('type','text');
-    subInput.setAttribute('maxlength','100');
-    //Remove Button
+    const subInput = document.createElement("input");
+    subInput.setAttribute("type", "text");
+    subInput.setAttribute("maxlength", "100");
+
+    // ✕ button removes the row
     const removeSubButton = document.createElement("button");
-    removeSubButton.setAttribute('type','button');
+    removeSubButton.setAttribute("type", "button");
     removeSubButton.classList.add("removeSubButton");
-    removeSubButton.setAttribute('aria-label','Remove Subgoal');
+    removeSubButton.setAttribute("aria-label", "Remove Subgoal");
     removeSubButton.textContent = "✕";
     removeSubButton.addEventListener("click", () => {
         liElement.remove();
         emptySubState.hidden = subList.children.length >= 1;
-    })
+    });
 
     liElement.append(subInput, removeSubButton);
     subList.append(liElement);
     subInput.focus();
     emptySubState.hidden = true;
 
-    //Removing Empty Rows
-    subInput.addEventListener("blur", () =>{
+    // Clicking away from an empty field removes the row
+    subInput.addEventListener("blur", () => {
         if(subInput.value.trim() === ""){
             liElement.remove();
             emptySubState.hidden = subList.children.length >= 1;
         }
-    })
-})
+    });
+});
+
+
+/* ==========================================
+   NEW-GOAL POP-UP: SAVE
+   ========================================== */
+
+const newGoalForm = document.getElementById("newGoalForm");
+
+newGoalForm.addEventListener("submit", async (event) => {
+    // Stop the browser reloading the page
+    event.preventDefault();
+    const goalTitle = titleField.value;
+    const goalDesc = descField.value;
+    const subGoals = [];
+    for(const subInput of subList.querySelectorAll("input")){
+        subGoals.push(subInput.value);
+    }
+
+    const response = await fetch("/goals",{
+        method:"POST", 
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({title: goalTitle, description: goalDesc, subGoals: subGoals})
+    });
+
+    newGoalModal.close();
+    loadGoals(false);
+    newGoalForm.reset();
+    subList.replaceChildren();
+    emptySubState.hidden = false;
+    titleCount.textContent = "(0/100)";
+    titleCount.classList.remove("textLimit");
+    descCount.textContent = "(0/500)";
+    descCount.classList.remove("textLimit");
+});
