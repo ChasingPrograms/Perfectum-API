@@ -37,8 +37,6 @@
                 <p id="emptyActive" class="emptyStatep">Create Your First Goal</p>
                 <ul id="activeList" class="goalList"></ul>
                 <button id="addNewGoal" class="pillButton addNewGoalButton">Add New Goal</button>
-                <!-- TEMPORARY: opens the goal pop-up for testing. Remove once >>> opens it (task 40) -->
-                <button id="testGoalModal">Test Goal Pop-up</button>
             </div>
         </section>
 
@@ -57,7 +55,7 @@
          NEW-GOAL POP-UP
          Opened by "Add New Goal" with showModal()
          ========================================== -->
-    <dialog id="openNewGoalModal">
+    <dialog id="openNewGoalModal" class="modalDesign">
 
         <!-- Header: empty spacer | title | ✕ (the spacer keeps the title centred) -->
         <div class="modalHeader">
@@ -66,16 +64,16 @@
             <button id="closeNewGoalModal" class="closeButton" aria-label="Close">✕</button>
         </div>
 
-        <form id="newGoalForm">
+        <form id="newGoalForm" class="goalFields">
             <!-- Title -->
-            <label for="goalTitle"><b>Title</b> <i>(required)</i></label>
-            <input type="text" id="goalTitle" name="goalTitle" required maxlength="100" placeholder="Create a title for your goal!">
-            <p id="titleCounter" class="counter">(0/100)</p>
+            <label for="newGoalTitle"><b>Title</b> <i>(required)</i></label>
+            <input type="text" id="newGoalTitle" name="newGoalTitle" required maxlength="100" placeholder="Create a title for your goal!">
+            <p class="counter titleCounter">(0/100)</p>
 
             <!-- Description -->
-            <label for="goalDescription"><b>Description</b> <i>(optional)</i></label>
-            <textarea id="goalDescription" name="goalDescription" maxlength="500" placeholder="Describe your goal!"></textarea>
-            <p id="descCounter" class="counter">(0/500)</p>
+            <label for="newGoalDescription"><b>Description</b> <i>(optional)</i></label>
+            <textarea id="newGoalDescription" name="newGoalDescription" maxlength="500" placeholder="Describe your goal!"></textarea>
+            <p class="counter descCounter">(0/500)</p>
 
             <!-- Sub-goals card: rows are added in app.js -->
             <section class="outercard">
@@ -100,9 +98,43 @@
          GOAL POP-UP
          Opened by a goal's ">>>" button with showModal()
          ========================================== -->
-    <dialog id ="openGoalModal">
-        <button id="closeGoalModal" class="closeButton" aria-label="Close">✕</button>
-        <p> Hi! </p>
+    <dialog id="openGoalModal" class="modalDesign">
+        <!-- Header: spacer, "Completed at" (shown once the goal is complete), ✕ -->
+        <div class="modalHeader">
+            <div></div>
+            <div>
+                <p id="goalCompletedAt" hidden> Completed at: <time id="completedTime"></time></p>
+            </div>
+            <button id="closeGoalModal" class="closeButton" aria-label="Close">✕</button>
+        </div>
+        <!-- Fields: each one saves on its own, so no <form> here -->
+        <div class="goalFields">
+            <!-- Title -->
+            <label for="goalTitle"><b>Title</b> <i>(required)</i></label>
+            <input type="text" id="goalTitle" name="goalTitle" required maxlength="100" placeholder="Create a title for your goal!">
+            <p class="counter titleCounter">(0/100)</p>
+
+            <!-- Description -->
+            <label for="goalDescription"><b>Description</b> <i>(optional)</i></label>
+            <textarea id="goalDescription" name="goalDescription" maxlength="500" placeholder="Describe your goal!"></textarea>
+            <p class="counter descCounter">(0/500)</p>
+
+            <!-- Sub-goals card: rows are added in app.js -->
+            <section class="outercard">
+                <h2 class="tabHeader">Subgoals</h2>
+                <div class="innercard">
+                    <p id="goalEmptySub" class="emptyStatep">No Subgoals Added</p>
+                    <ul id="goalSubList" class="subGoalList"></ul>
+                    <button type="button" id="goalAddNewSub" class="pillButton addNewSubButton">Add New Subgoal</button>
+                </div>
+            </section>
+        </div>
+        <!-- Action buttons, stacked: Archive, Delete, Mark it complete -->
+        <div class="goalActions">
+            <button id="goalArchiveButton" class="pillButton">Archive</button>
+            <button id="goalDeleteButton" class="pillButton deleteButton">Delete</button>
+            <button id="goalCompleteButton" class="pillButton completeButton">Mark it complete</button>
+        </div>
     </dialog>
 
 

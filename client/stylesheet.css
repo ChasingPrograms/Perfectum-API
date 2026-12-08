@@ -81,6 +81,11 @@ header{
     padding: 4px 16px;
 }
 
+/* Dark red "Delete" (goal pop-up, later the archived pop-up too) */
+.deleteButton{
+    background-color: #570000;
+}
+
 /* "Add New Goal" on the main page */
 .addNewGoalButton{
     padding: 10px 40px;
@@ -217,7 +222,7 @@ header{
    ========================================== */
 
 /* Glass panel */
-#openNewGoalModal{
+.modalDesign{
     background: linear-gradient(rgba(201, 90, 0, 0.8), rgba(128, 57, 0, 0.9));
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -248,7 +253,7 @@ header{
     }
 
     /* Form: title, description, sub-goals, Create button */
-    #newGoalForm{
+    .goalFields{
         display: flex;
         flex-direction: column;
         gap: 6px;
@@ -377,5 +382,30 @@ header{
         color: #AD4800;
         font-size: large;
         cursor: pointer;
+    }
+}
+
+/* ==========================================
+   GOAL POP-UP
+   (shares .modalDesign and .goalFields with the new-goal pop-up)
+   ========================================== */
+
+/* Action buttons, stacked: Archive, Delete, Mark it complete */
+.goalActions{
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+
+    .pillButton{
+        padding: 10px 16px;
+        font-size: 17px;
+    }
+
+    /* The big one at the bottom: grey for now, green once it can be completed */
+    .completeButton{
+        padding: 20px 48px;
+        font-size: 21px;
+        font-weight: 700;
+        background-color: #7a7a7a;
     }
 }

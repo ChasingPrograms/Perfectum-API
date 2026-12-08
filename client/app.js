@@ -72,10 +72,12 @@ async function loadGoals(archived){
         goalButton.textContent = ">>>";
         liElement.append(goalButton);
 
-        // >>> opens the goal pop-up
-        goalButton.addEventListener("click", () => {
-            goalModal.showModal();
-        });
+        // >>> opens the goal pop-up (Active goals only; Inactive gets its own pop-up later)
+        if(!archived){
+            goalButton.addEventListener("click", () => {
+                goalModal.showModal();
+            });
+        }
 
         list.append(liElement);
     }
@@ -111,8 +113,8 @@ closeNewGoalButton.addEventListener("click", () => {
    ========================================== */
 
 // Title (max 100)
-const titleField = document.getElementById("goalTitle");
-const titleCount = document.getElementById("titleCounter");
+const titleField = document.getElementById("newGoalTitle");
+const titleCount = newGoalModal.querySelector(".titleCounter");
 
 titleField.addEventListener("input", () => {
     titleCount.textContent = `(${titleField.value.length}/100)`;
@@ -120,8 +122,8 @@ titleField.addEventListener("input", () => {
 });
 
 // Description (max 500)
-const descField = document.getElementById("goalDescription");
-const descCount = document.getElementById("descCounter");
+const descField = document.getElementById("newGoalDescription");
+const descCount = newGoalModal.querySelector(".descCounter");
 
 descField.addEventListener("input", () => {
     descCount.textContent = `(${descField.value.length}/500)`;
@@ -240,4 +242,3 @@ const closeGoalButton = document.getElementById("closeGoalModal");
 closeGoalButton.addEventListener("click", () => {
     goalModal.close();
 });
-   
