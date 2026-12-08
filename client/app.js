@@ -11,6 +11,8 @@ async function loadGoals(archived){
     list.replaceChildren();
 
     for(const goal of goals){
+
+
         // Row
         const liElement = document.createElement("li");
         liElement.classList.add("goalRow");
@@ -69,6 +71,11 @@ async function loadGoals(archived){
         goalButton.setAttribute("aria-label", "Open Goal");
         goalButton.textContent = ">>>";
         liElement.append(goalButton);
+
+        // >>> opens the goal pop-up
+        goalButton.addEventListener("click", () => {
+            goalModal.showModal();
+        });
 
         list.append(liElement);
     }
@@ -220,3 +227,17 @@ newGoalForm.addEventListener("submit", async (event) => {
         errorMessage.hidden = false;
     }
 });
+
+
+/* ==========================================
+   GOAL POP-UP: OPEN AND CLOSE
+   Each >>> button opens it (see loadGoals)
+   ========================================== */
+
+const goalModal = document.getElementById("openGoalModal");
+const closeGoalButton = document.getElementById("closeGoalModal");
+
+closeGoalButton.addEventListener("click", () => {
+    goalModal.close();
+});
+   

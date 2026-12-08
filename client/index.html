@@ -37,6 +37,8 @@
                 <p id="emptyActive" class="emptyStatep">Create Your First Goal</p>
                 <ul id="activeList" class="goalList"></ul>
                 <button id="addNewGoal" class="pillButton addNewGoalButton">Add New Goal</button>
+                <!-- TEMPORARY: opens the goal pop-up for testing. Remove once >>> opens it (task 40) -->
+                <button id="testGoalModal">Test Goal Pop-up</button>
             </div>
         </section>
 
@@ -92,6 +94,17 @@
             <button type="submit" id="submitGoal" class="pillButton submitGoal">Create New Goal</button>
         </form>
     </dialog>
+
+
+    <!-- ==========================================
+         GOAL POP-UP
+         Opened by a goal's ">>>" button with showModal()
+         ========================================== -->
+    <dialog id ="openGoalModal">
+        <button id="closeGoalModal" class="closeButton" aria-label="Close">✕</button>
+        <p> Hi! </p>
+    </dialog>
+
 
 </body>
 </html>
