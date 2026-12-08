@@ -34,10 +34,10 @@ Decided: the description limit stays 500, matching the API. No ✓ button on sub
 
 ## Next: goal pop-up
 
-- [ ] **40** `>>>` opens the goal pop-up for that goal (`GET /goals/:goalId`)
+- [x] **40** `>>>` opens the goal pop-up for that goal (`GET /goals/:goalId`)
   - [x] Pop-up layout: header with "Completed at", title, description, Subgoals card, Archive / Delete / Mark it complete buttons
   - [x] `>>>` opens it for Active goals only, ✕ closes it
-  - [ ] Fill it with the clicked goal (`GET /goals/:goalId`)
+  - [x] Fill it with the clicked goal (`GET /goals/:goalId`): title and description
 - [ ] **41** Show title, description, progress and sub-goals (no / one / many sub-goals)
 - [ ] **42** Rename the goal and edit its description (saves on Enter or when the field loses focus)
 - [ ] **43** Complete and uncomplete sub-goals
@@ -79,6 +79,7 @@ Found while building. None of them blocks Version 2.
 - [ ] The pop-up's ✕ doesn't clear the form, so the old text is still there next time (only saving clears it)
 - [ ] When the pop-up opens, the ✕ button gets focus first, so Enter closes it (`autofocus` on the title field)
 - [x] Remove the temporary "Test Goal Pop-up" button in index.html (`>>>` opens the pop-up now)
+- [ ] The goal pop-up's counters stay at (0/100) and (0/500) when it opens (do with task 42)
 - [x] A long title with no spaces pushed the progress bar out of the row (fixed: `min-width: 0` and `overflow-wrap: anywhere` on `.goalInfo`)
 
 ## If time allows

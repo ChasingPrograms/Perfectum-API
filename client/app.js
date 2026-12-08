@@ -74,7 +74,14 @@ async function loadGoals(archived){
 
         // >>> opens the goal pop-up (Active goals only; Inactive gets its own pop-up later)
         if(!archived){
-            goalButton.addEventListener("click", () => {
+            goalButton.addEventListener("click", async () => {
+                // Fetch the latest version of this goal (the row's copy can be out of date)
+                const res = await fetch(`/goals/${goal._id}`);
+                const data = await res.json();
+
+                // Fill the pop-up first, then show it
+                goalTitleField.value = data.title;
+                goalDescField.value = data.description;
                 goalModal.showModal();
             });
         }
@@ -233,11 +240,15 @@ newGoalForm.addEventListener("submit", async (event) => {
 
 /* ==========================================
    GOAL POP-UP: OPEN AND CLOSE
-   Each >>> button opens it (see loadGoals)
+   Each >>> button fetches its goal and opens it (see loadGoals)
    ========================================== */
 
 const goalModal = document.getElementById("openGoalModal");
 const closeGoalButton = document.getElementById("closeGoalModal");
+
+// Fields filled in by each >>> click
+const goalTitleField = document.getElementById("goalTitle");
+const goalDescField = document.getElementById("goalDescription");
 
 closeGoalButton.addEventListener("click", () => {
     goalModal.close();
