@@ -130,6 +130,8 @@ header{
 /* Title and "N Subgoals" */
 .goalInfo{
     margin-right: auto;
+    min-width: 0;               /* lets the info shrink instead of pushing the bar out */
+    overflow-wrap: anywhere;    /* breaks long words like "xxxx…" onto new lines */
 
     .subCount, h3{
         text-align: left;

@@ -75,6 +75,7 @@ Found while building. None of them blocks Version 2.
 - [ ] Consistent quotes and spacing in index.html (`id = "..."` → `id="..."`); app.js is done
 - [ ] The pop-up's ✕ doesn't clear the form, so the old text is still there next time (only saving clears it)
 - [ ] When the pop-up opens, the ✕ button gets focus first, so Enter closes it (`autofocus` on the title field)
+- [x] A long title with no spaces pushed the progress bar out of the row (fixed: `min-width: 0` and `overflow-wrap: anywhere` on `.goalInfo`)
 
 ## If time allows
 
