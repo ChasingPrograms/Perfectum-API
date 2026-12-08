@@ -178,6 +178,8 @@ const newGoalForm = document.getElementById("newGoalForm");
 newGoalForm.addEventListener("submit", async (event) => {
     // Stop the browser reloading the page
     event.preventDefault();
+
+    // Collect the title, description and every sub-goal title
     const goalTitle = titleField.value;
     const goalDesc = descField.value;
     const subGoals = [];
@@ -185,14 +187,18 @@ newGoalForm.addEventListener("submit", async (event) => {
         subGoals.push(subInput.value);
     }
 
-    const response = await fetch("/goals",{
-        method:"POST", 
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({title: goalTitle, description: goalDesc, subGoals: subGoals})
+    // Send the new goal to the API
+    const response = await fetch("/goals", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: goalTitle, description: goalDesc, subGoals: subGoals })
     });
 
+    // Close the pop-up and show the new goal in Your Goals
     newGoalModal.close();
     loadGoals(false);
+
+    // Clear the pop-up for next time
     newGoalForm.reset();
     subList.replaceChildren();
     emptySubState.hidden = false;
