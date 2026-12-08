@@ -174,10 +174,14 @@ newSubButton.addEventListener("click", () => {
    ========================================== */
 
 const newGoalForm = document.getElementById("newGoalForm");
+const errorMessage = document.getElementById("goalError");
 
 newGoalForm.addEventListener("submit", async (event) => {
     // Stop the browser reloading the page
     event.preventDefault();
+
+    // Hide any old error while this save is sent
+    errorMessage.hidden = true;
 
     // Collect the title, description and every sub-goal title
     const goalTitle = titleField.value;
@@ -194,16 +198,25 @@ newGoalForm.addEventListener("submit", async (event) => {
         body: JSON.stringify({ title: goalTitle, description: goalDesc, subGoals: subGoals })
     });
 
-    // Close the pop-up and show the new goal in Your Goals
-    newGoalModal.close();
-    loadGoals(false);
+    if(response.ok){
+        // Saved: close the pop-up and show the new goal in Your Goals
+        newGoalModal.close();
+        loadGoals(false);
 
-    // Clear the pop-up for next time
-    newGoalForm.reset();
-    subList.replaceChildren();
-    emptySubState.hidden = false;
-    titleCount.textContent = "(0/100)";
-    titleCount.classList.remove("textLimit");
-    descCount.textContent = "(0/500)";
-    descCount.classList.remove("textLimit");
+        // Clear the pop-up for next time
+        newGoalForm.reset();
+        subList.replaceChildren();
+        emptySubState.hidden = false;
+        titleCount.textContent = "(0/100)";
+        titleCount.classList.remove("textLimit");
+        descCount.textContent = "(0/500)";
+        descCount.classList.remove("textLimit");
+        errorMessage.textContent = "";
+    } else {
+        // Failed: keep the pop-up open with what the user typed,
+        // and show the API's message (for example "Invalid title input")
+        const data = await response.json();
+        errorMessage.textContent = data.error;
+        errorMessage.hidden = false;
+    }
 });

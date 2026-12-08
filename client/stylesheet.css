@@ -313,6 +313,19 @@ header{
     }
 }
 
+/* Error from the API, shown above the Create button (same shape as a goal row).
+   No display here, so the hidden attribute can still hide it. */
+.errorMessage{
+    background-color: #C2C2C2;
+    border-left: 12px solid #B00000;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    color: #8A0000;
+    font-weight: 400;
+    padding: 10px 12px;
+    margin: 10px 0 0;
+}
+
 /* Round ✕ button */
 .closeButton{
     background-color: #ffffff46;

@@ -28,7 +28,7 @@ Tick an item when it works in the browser against the real database and is commi
 - [x] **36** Form fields: title and description, with character counters that turn red at the limit
 - [x] **37** Sub-goals card: add sub-goals inline (empty title on blur removes the row; trim before checking), with its own scroll bar; Add stops at 20 sub-goals
 - [x] **38** Save: `POST /goals` with `subGoals`, close the pop-up, reload the Active list, clear the form
-- [ ] **39** Show the API's error message in the pop-up when saving fails (for example, a missing title)
+- [x] **39** Show the API's error message in the pop-up when saving fails (for example, a missing title)
 
 Decided: the description limit stays 500, matching the API. No ✓ button on sub-goal rows: the text stays when the field loses focus. A ✕ button on each row removes it.
 
@@ -72,7 +72,7 @@ Found while building. None of them blocks Version 2.
 - [ ] The `complete` bar colour barely differs from a normal fill
 - [ ] Round the right edge of the red cap to match the design
 - [ ] Re-check the new-goal pop-up's top and bottom spacing once the fields are in (10px top vs about 48px bottom now)
-- [ ] Consistent quotes and spacing in index.html (`id = "..."` → `id="..."`); app.js is done
+- [x] Consistent quotes and spacing in app.js and index.html
 - [ ] The pop-up's ✕ doesn't clear the form, so the old text is still there next time (only saving clears it)
 - [ ] When the pop-up opens, the ✕ button gets focus first, so Enter closes it (`autofocus` on the title field)
 - [x] A long title with no spaces pushed the progress bar out of the row (fixed: `min-width: 0` and `overflow-wrap: anywhere` on `.goalInfo`)
